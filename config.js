@@ -3,5 +3,5 @@
 // Hech qachon service_role key yoki Telegram bot tokenini frontendga yozmang.
 window.MEVA_MIX_CONFIG = {
   SUPABASE_URL: "https://rnwdjnxkestyixdiulcs.supabase.co/rest/v1/",
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_KEY"
+  SUPABASE_ANON_KEY: "sb_publishable_DCOwEQLHaxT53P5-3EbGvw_tPiux_CY"
 };
