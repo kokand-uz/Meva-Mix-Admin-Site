@@ -1,106 +1,458 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#15291f">
-  <title>MEVA MIX | Admin</title>
+
+  <title>MEVA MIX | Admin Panel</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
+
+  <!-- Supabase kutubxonasi -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Supabase sozlamalari -->
   <script src="config.js"></script>
+
+  <!-- Admin panel JavaScript -->
   <script defer src="admin.js"></script>
 </head>
+
 <body>
+
+  <!-- LOGIN -->
   <div id="loginView" class="login-wrap">
     <div class="login-card">
+
       <div class="brand-mark">M<span>✦</span></div>
+
       <p class="eyebrow">MEVA MIX • CONTROL CENTER</p>
       <h1>Admin panel</h1>
-      <p class="muted">Do‘kon mahsulotlarini shu yerdan boshqaring.</p>
+
+      <p class="muted">
+        Do‘kon mahsulotlarini shu yerdan boshqaring.
+      </p>
+
       <form id="loginForm">
+
         <label>Email</label>
-        <input id="email" type="email" placeholder="admin@email.com" required autocomplete="username">
+        <input
+          id="email"
+          type="email"
+          placeholder="admin@email.com"
+          required
+          autocomplete="username"
+        >
+
         <label>Parol</label>
-        <input id="password" type="password" placeholder="Parolingiz" required autocomplete="current-password">
-        <button class="btn primary full" type="submit">Kirish <span>→</span></button>
+        <input
+          id="password"
+          type="password"
+          placeholder="Parolingiz"
+          required
+          autocomplete="current-password"
+        >
+
+        <button class="btn primary full" type="submit">
+          Kirish <span>→</span>
+        </button>
+
         <p id="loginMessage" class="message" aria-live="polite"></p>
+
       </form>
-      <p class="tiny">Kirish uchun Supabase’da yaratilgan admin akkauntidan foydalaning.</p>
+
+      <p class="tiny">
+        Supabase admin akkauntingiz orqali kiring.
+      </p>
+
     </div>
   </div>
 
+
+  <!-- ADMIN PANEL -->
   <div id="appView" class="app hidden">
+
+    <!-- SIDEBAR -->
     <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-icon">M</span><span>MEVA MIX<small>ADMIN STUDIO</small></span></a>
+
+      <a class="brand" href="#">
+        <span class="brand-icon">M</span>
+        <span>
+          MEVA MIX
+          <small>ADMIN STUDIO</small>
+        </span>
+      </a>
+
       <div class="side-label">ASOSIY</div>
-      <button class="nav-item active" data-page="dashboard"><span>▦</span> Boshqaruv</button>
-      <button class="nav-item" data-page="products"><span>◈</span> Mahsulotlar</button>
+
+      <button class="nav-item active" data-page="dashboard">
+        <span>▦</span> Boshqaruv
+      </button>
+
+      <button class="nav-item" data-page="products">
+        <span>◈</span> Mahsulotlar
+      </button>
+
       <div class="sidebar-bottom">
-        <div class="connection"><i></i><span id="connectionText">Bazaga ulanmoqda...</span></div>
-        <button id="logoutBtn" class="nav-item logout"><span>↪</span> Chiqish</button>
+
+        <div class="connection">
+          <i></i>
+          <span id="connectionText">Bazaga ulanmoqda...</span>
+        </div>
+
+        <button id="logoutBtn" class="nav-item logout">
+          <span>↪</span> Chiqish
+        </button>
+
       </div>
+
     </aside>
 
+
+    <!-- MAIN -->
     <main class="main">
+
       <header class="topbar">
-        <div><p class="eyebrow">MEVA MIX / ADMIN</p><h2 id="pageTitle">Boshqaruv</h2></div>
-        <div class="top-actions"><span id="adminEmail" class="admin-email"></span><button id="topAddBtn" class="btn primary">＋ Mahsulot qo‘shish</button></div>
+
+        <div>
+          <p class="eyebrow">MEVA MIX / ADMIN</p>
+          <h2 id="pageTitle">Boshqaruv</h2>
+        </div>
+
+        <div class="top-actions">
+          <span id="adminEmail" class="admin-email"></span>
+
+          <button id="topAddBtn" class="btn primary">
+            ＋ Mahsulot qo‘shish
+          </button>
+        </div>
+
       </header>
 
+
+      <!-- DASHBOARD -->
       <section id="dashboardPage" class="page">
+
         <div class="welcome">
-          <div><p class="eyebrow light">XUSH KELIBSIZ</p><h1>Do‘koningiz nazorati<br><em>bir joyda.</em></h1><p>Mahsulotlarni yangilang va do‘kon holatini kuzating.</p></div>
+
+          <div>
+            <p class="eyebrow light">XUSH KELIBSIZ</p>
+
+            <h1>
+              Do‘koningiz nazorati
+              <br>
+              <em>bir joyda.</em>
+            </h1>
+
+            <p>
+              Mahsulotlarni yangilang va do‘kon holatini kuzating.
+            </p>
+          </div>
+
           <div class="welcome-orb">🍊</div>
+
         </div>
+
+
+        <!-- STATISTICS -->
         <div class="stats">
-          <article class="stat-card"><span class="stat-icon">◈</span><p>Jami mahsulotlar</p><strong id="totalCount">—</strong></article>
-          <article class="stat-card"><span class="stat-icon green">✓</span><p>Mavjud</p><strong id="availableCount">—</strong></article>
-          <article class="stat-card"><span class="stat-icon orange">✦</span><p>Yangi</p><strong id="newCount">—</strong></article>
-          <article class="stat-card"><span class="stat-icon red">−</span><p>Tugagan</p><strong id="soldCount">—</strong></article>
+
+          <article class="stat-card">
+            <span class="stat-icon">◈</span>
+            <p>Jami mahsulotlar</p>
+            <strong id="totalCount">—</strong>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon green">✓</span>
+            <p>Mavjud</p>
+            <strong id="availableCount">—</strong>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon orange">✦</span>
+            <p>Yangi</p>
+            <strong id="newCount">—</strong>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-icon red">−</span>
+            <p>Tugagan</p>
+            <strong id="soldCount">—</strong>
+          </article>
+
         </div>
-        <div class="section-head"><div><p class="eyebrow">TEZKOR BOSHQARUV</p><h3>Oxirgi mahsulotlar</h3></div><button class="text-btn" data-goto="products">Barchasini ko‘rish →</button></div>
-        <div id="recentProducts" class="recent-list"><div class="empty">Mahsulotlar yuklanmoqda...</div></div>
+
+
+        <!-- RECENT PRODUCTS -->
+        <div class="section-head">
+
+          <div>
+            <p class="eyebrow">TEZKOR BOSHQARUV</p>
+            <h3>Oxirgi mahsulotlar</h3>
+          </div>
+
+          <button class="text-btn" data-goto="products">
+            Barchasini ko‘rish →
+          </button>
+
+        </div>
+
+        <div id="recentProducts" class="recent-list">
+          <div class="empty">Mahsulotlar yuklanmoqda...</div>
+        </div>
+
       </section>
 
+
+      <!-- PRODUCTS -->
       <section id="productsPage" class="page hidden">
+
         <div class="toolbar">
-          <div class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Mahsulot qidirish..."></div>
-          <select id="categoryFilter"><option value="">Barcha kategoriyalar</option><option value="mevalar">Mevalar</option><option value="shirinliklar">Şirinliklar</option><option value="ichimliklar">Içimliklar</option><option value="boshqa">Boshqa</option></select>
-          <select id="statusFilter"><option value="">Barcha holatlar</option><option value="available">Mavjud</option><option value="sold_out">Tugagan</option><option value="unavailable">Mavjud emas</option></select>
+
+          <div class="searchbox">
+            <span>⌕</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Mahsulot qidirish..."
+            >
+          </div>
+
+          <select id="categoryFilter">
+            <option value="">Barcha kategoriyalar</option>
+            <option value="mevalar">Mevalar</option>
+            <option value="shirinliklar">Şirinliklar</option>
+            <option value="ichimliklar">Içimliklar</option>
+            <option value="boshqa">Boshqa</option>
+          </select>
+
+          <select id="statusFilter">
+            <option value="">Barcha holatlar</option>
+            <option value="available">Mavjud</option>
+            <option value="sold_out">Tugagan</option>
+            <option value="unavailable">Mavjud emas</option>
+          </select>
+
         </div>
+
+
         <div class="table-card">
-          <div class="table-head"><div><h3>Mahsulotlar ro‘yxati</h3><p id="productCountLabel">Barcha mahsulotlar</p></div><button id="addProductBtn" class="btn primary">＋ Yangi mahsulot</button></div>
-          <div class="table-scroll"><table><thead><tr><th>MAHSULOT</th><th>KATEGORIYA</th><th>NARX</th><th>HOLATI</th><th>AMALLAR</th></tr></thead><tbody id="productsTable"><tr><td colspan="5" class="empty">Yuklanmoqda...</td></tr></tbody></table></div>
+
+          <div class="table-head">
+
+            <div>
+              <h3>Mahsulotlar ro‘yxati</h3>
+              <p id="productCountLabel">Barcha mahsulotlar</p>
+            </div>
+
+            <button id="addProductBtn" class="btn primary">
+              ＋ Yangi mahsulot
+            </button>
+
+          </div>
+
+
+          <div class="table-scroll">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th>MAHSULOT</th>
+                  <th>KATEGORIYA</th>
+                  <th>NARX</th>
+                  <th>HOLATI</th>
+                  <th>AMALLAR</th>
+                </tr>
+              </thead>
+
+              <tbody id="productsTable">
+                <tr>
+                  <td colspan="5" class="empty">
+                    Yuklanmoqda...
+                  </td>
+                </tr>
+              </tbody>
+
+            </table>
+
+          </div>
+
         </div>
+
       </section>
+
     </main>
+
   </div>
 
+
+  <!-- PRODUCT MODAL -->
   <div id="productModal" class="modal hidden">
+
     <div class="modal-backdrop" data-close="modal"></div>
+
     <div class="modal-card">
-      <div class="modal-heading"><div><p class="eyebrow">KATALOGNI YANGILASH</p><h2 id="modalTitle">Yangi mahsulot</h2></div><button class="icon-btn" data-close="modal">×</button></div>
-      <form id="productForm">
-        <input type="hidden" id="productId">
-        <div class="form-grid">
-          <div class="field wide"><label>Mahsulot nomi *</label><input id="productName" required placeholder="Masalan: Mango"></div>
-          <div class="field"><label>Narxi (so‘m) *</label><input id="productPrice" type="number" min="0" required placeholder="25000"></div>
-          <div class="field"><label>Birligi</label><select id="productUnit"><option value="kg">kg</option><option value="dona">dona</option><option value="litr">litr</option><option value="quti">quti</option></select></div>
-          <div class="field"><label>Kategoriya *</label><select id="productCategory" required><option value="mevalar">Mevalar</option><option value="shirinliklar">Şirinliklar</option><option value="ichimliklar">Içimliklar</option><option value="boshqa">Boshqa</option></select></div>
-          <div class="field"><label>Holati</label><select id="productStatus"><option value="available">Mavjud</option><option value="sold_out">Tugagan</option><option value="unavailable">Mavjud emas</option></select></div>
-          <div class="field wide"><label>Tavsif</label><textarea id="productDescription" rows="3" placeholder="Mahsulot haqida qisqacha..."></textarea></div>
-          <div class="field wide"><label>Mahsulot rasmi</label><input id="productImage" type="file" accept="image/*"><small>JPG, PNG yoki WEBP. Yangi rasm tanlamasangiz, avvalgi rasm saqlanadi.</small></div>
-          <div class="field wide"><label>3D model (ixtiyoriy)</label><input id="productModel" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json"><small>GLB yoki GLTF. Sayt 3D modelni qo‘llasa, mahsulotda ko‘rsatadi.</small></div>
-          <div class="field wide checks"><label class="check"><input id="productIsNew" type="checkbox"> <span>Yangi mahsulot sifatida belgilash</span></label></div>
+
+      <div class="modal-heading">
+
+        <div>
+          <p class="eyebrow">KATALOGNI YANGILASH</p>
+          <h2 id="modalTitle">Yangi mahsulot</h2>
         </div>
+
+        <button class="icon-btn" data-close="modal">×</button>
+
+      </div>
+
+
+      <form id="productForm">
+
+        <input type="hidden" id="productId">
+
+        <div class="form-grid">
+
+          <div class="field wide">
+            <label>Mahsulot nomi *</label>
+            <input
+              id="productName"
+              required
+              placeholder="Masalan: Mango"
+            >
+          </div>
+
+
+          <div class="field">
+            <label>Narxi (so‘m) *</label>
+            <input
+              id="productPrice"
+              type="number"
+              min="0"
+              required
+              placeholder="25000"
+            >
+          </div>
+
+
+          <div class="field">
+            <label>Birligi</label>
+            <select id="productUnit">
+              <option value="kg">kg</option>
+              <option value="dona">dona</option>
+              <option value="litr">litr</option>
+              <option value="quti">quti</option>
+            </select>
+          </div>
+
+
+          <div class="field">
+            <label>Kategoriya *</label>
+            <select id="productCategory" required>
+              <option value="mevalar">Mevalar</option>
+              <option value="shirinliklar">Şirinliklar</option>
+              <option value="ichimliklar">Içimliklar</option>
+              <option value="boshqa">Boshqa</option>
+            </select>
+          </div>
+
+
+          <div class="field">
+            <label>Holati</label>
+            <select id="productStatus">
+              <option value="available">Mavjud</option>
+              <option value="sold_out">Tugagan</option>
+              <option value="unavailable">Mavjud emas</option>
+            </select>
+          </div>
+
+
+          <div class="field wide">
+            <label>Tavsif</label>
+            <textarea
+              id="productDescription"
+              rows="3"
+              placeholder="Mahsulot haqida qisqacha..."
+            ></textarea>
+          </div>
+
+
+          <div class="field wide">
+            <label>Mahsulot rasmi</label>
+            <input
+              id="productImage"
+              type="file"
+              accept="image/*"
+            >
+            <small>
+              JPG, PNG yoki WEBP. Yangi rasm tanlamasangiz,
+              avvalgi rasm saqlanadi.
+            </small>
+          </div>
+
+
+          <div class="field wide">
+            <label>3D model (ixtiyoriy)</label>
+            <input
+              id="productModel"
+              type="file"
+              accept=".glb,.gltf,model/gltf-binary,model/gltf+json"
+            >
+            <small>
+              GLB yoki GLTF formatidagi model.
+            </small>
+          </div>
+
+
+          <div class="field wide checks">
+            <label class="check">
+              <input id="productIsNew" type="checkbox">
+              <span>Yangi mahsulot sifatida belgilash</span>
+            </label>
+          </div>
+
+        </div>
+
+
         <p id="formMessage" class="message" aria-live="polite"></p>
-        <div class="modal-actions"><button type="button" class="btn ghost" data-close="modal">Bekor qilish</button><button id="saveProductBtn" type="submit" class="btn primary">Saqlash <span>→</span></button></div>
+
+
+        <div class="modal-actions">
+
+          <button
+            type="button"
+            class="btn ghost"
+            data-close="modal"
+          >
+            Bekor qilish
+          </button>
+
+          <button
+            id="saveProductBtn"
+            type="submit"
+            class="btn primary"
+          >
+            Saqlash <span>→</span>
+          </button>
+
+        </div>
+
       </form>
+
     </div>
+
   </div>
+
+
+  <!-- TOAST -->
   <div id="toast" class="toast" role="status"></div>
+
 </body>
 </html>
